@@ -12,11 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TheDreameTeamTwo">
         <activity
-            android:name=".StudentComponents"
-            android:exported="false"
-            android:label="@string/title_activity_student_components"
-            android:theme="@style/Theme.TheDreameTeamTwo" />
-        <activity
             android:name=".StudentFiveActivity"
             android:exported="false"
             android:label="@string/title_activity_student_five"
