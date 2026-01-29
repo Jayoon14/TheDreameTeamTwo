@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">TheDreameTeamTwo</string>
+    <string name="title_activity_student_two">StudentTwoActivity</string>
+    <string name="title_activity_student_three">StudentThreeActivity</string>
+    <string name="title_activity_student_four">StudentFourActivity</string>
+    <string name="title_activity_student_five">StudentFiveActivity</string>
+    <string name="title_activity_student_components">StudentComponents</string>
+</resources>
