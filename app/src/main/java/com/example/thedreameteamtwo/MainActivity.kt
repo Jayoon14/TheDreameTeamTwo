@@ -5,14 +5,21 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.thedreameteamtwo.ui.theme.TheDreameTeamTwoTheme
@@ -22,9 +29,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-
         setContent {
-            TheDreameTeamTwoTheme() {
+            TheDreameTeamTwoTheme {
                 MainUI()
             }
         }
@@ -34,7 +40,6 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainUI() {
-
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -43,40 +48,33 @@ fun MainUI() {
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
-
                 Text(
                     text = "Navigation",
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.padding(16.dp)
                 )
-
-                Divider()
-
+                HorizontalDivider()
                 DrawerItem("Home") {
                     scope.launch { drawerState.close() }
                 }
-
                 DrawerItem("Student 2") {
                     scope.launch { drawerState.close() }
                     context.startActivity(
                         Intent(context, StudentTwoActivity::class.java)
                     )
                 }
-
                 DrawerItem("Student 3") {
                     scope.launch { drawerState.close() }
                     context.startActivity(
                         Intent(context, StudentThreeActivity::class.java)
                     )
                 }
-
                 DrawerItem("Student 4") {
                     scope.launch { drawerState.close() }
                     context.startActivity(
                         Intent(context, StudentFourActivity::class.java)
                     )
                 }
-
                 DrawerItem("Student 5") {
                     scope.launch { drawerState.close() }
                     context.startActivity(
@@ -89,7 +87,7 @@ fun MainUI() {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("The Dream Team") },
+                    title = { Text("Home") },
                     navigationIcon = {
                         IconButton(onClick = {
                             scope.launch { drawerState.open() }
@@ -115,25 +113,63 @@ fun HomeContent(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            )
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(32.dp)
+                    .fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                // Profile Image
+                Box(
+                    modifier = Modifier
+                        .size(120.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.secondaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
 
-        Text(
-            text = "WELCOME TO",
-            style = MaterialTheme.typography.titleMedium
-        )
+                    Image(
+                        painter = painterResource(id = R.drawable.student1),
+                        contentDescription = "Student Photo",
+                        modifier = Modifier
+                            .size(120.dp)
+                            .clip(CircleShape),
+                        contentScale = ContentScale.Crop
+                    )
+                }
 
-        Text(
-            text = "THE DREAM TEAM",
-            style = MaterialTheme.typography.headlineMedium
-        )
+                Spacer(modifier = Modifier.height(24.dp))
 
-        Text(
-            text = "Select a student using the menu ☰",
-            style = MaterialTheme.typography.bodyMedium
-        )
+                Text(
+                    text = "Panganiban, Ken Martin B.",
+                    style = MaterialTheme.typography.headlineMedium,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "I'm a 3rd year BSIT student",
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 }
 
@@ -149,10 +185,8 @@ fun DrawerItem(title: String, onClick: () -> Unit) {
 
 @Preview(showBackground = true)
 @Composable
-fun StudentFiveScreenPreview5() {
+fun MainUIPreview() {
     TheDreameTeamTwoTheme {
-        StudentFiveScreen(
-            onBackClick = {}
-        )
+        MainUI()
     }
 }
